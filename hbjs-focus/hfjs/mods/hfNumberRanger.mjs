@@ -126,19 +126,19 @@ Object.freeze(hfNumberRanger);
 Object.freeze(hfNumberRanger.prototype);
 
 
-{
-    let ranger = new hfNumberRanger(30, 200);
+// {
+//     let ranger = new hfNumberRanger(30, 200);
 
-    globalThis.addEventListener('keydown', (ke) => {
-        if ('ArrowUp' === ke.code) {
-            ranger.fn_add(55);
-            console.log(ranger.fn_info());
-        } else if ('ArrowLeft' === ke.code) {
-            ranger.fn_add(-10);
-            console.log(ranger.fn_info());
-        } else if ('ArrowRight' === ke.code) {
-            ranger.fn_add(10);
-            console.log(ranger.fn_info());
-        }
-    });
-};
+//     globalThis.addEventListener('keydown', (ke) => {
+//         if ('ArrowUp' === ke.code) {
+//             ranger.fn_add(55);
+//             console.log(ranger.fn_info());
+//         } else if ('ArrowLeft' === ke.code) {
+//             ranger.fn_add(-10);
+//             console.log(ranger.fn_info());
+//         } else if ('ArrowRight' === ke.code) {
+//             ranger.fn_add(10);
+//             console.log(ranger.fn_info());
+//         }
+//     });
+// };

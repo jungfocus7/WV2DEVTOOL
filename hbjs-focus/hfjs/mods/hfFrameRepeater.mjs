@@ -47,7 +47,7 @@ export class hfFrameRepeater {
     });
 
     /**
-     * @param {number} fd - FrameDelay
+     * @param {number} fd - frame delay
      * @param {hfFrameRepeater_callback} cbf
      */
     constructor(fd, cbf) {

@@ -30,13 +30,13 @@ const fn_print = (msg=null, ba=true) => {
  * @param {number} cv CurrentValue
  */
 const fn_twa_cbf = (et, cv) => {
-    if (et === hfTween.CT_UPDATE) {
+    if (et === hfTween.CBT_UPDATE) {
         _cx = _bx + (_xv * cv);
         _cy = _by + (_yv * cv);
         _ce.setAttribute('cx', ''+_cx);
         _ce.setAttribute('cy', ''+_cy);
         fn_print(`${et}: (X=${_cx}, Y=${_cy});`);
-    } else if (et === hfTween.CT_END) {
+    } else if (et === hfTween.CBT_END) {
         fn_print(`${et}: (X=${_cx}, Y=${_cy});`);
     }
 };

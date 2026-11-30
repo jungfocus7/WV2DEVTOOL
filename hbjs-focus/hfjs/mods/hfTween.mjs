@@ -1,3 +1,6 @@
+import { hfEventTypes } from "./hfEventTypes.mjs";
+
+
 //#region [Signature Definitions]
 /**
  * @callback EasingFunction
@@ -235,228 +238,13 @@ export const hfEasing_exponential = (() => {
         fn_easeInOut,
     });
 })();
-
-
-// export const hfEasingFunctions = Object.freeze({
-//     back: (() => {
-//         let ps = 1.70158;
-
-//         /** @type {EasingFunction} */
-//         const fn_easeIn = (t, b, e, d) => {
-//             return e * (t /= d) * t * ((ps + 1) * t - ps) + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeOut = (t, b, e, d) => {
-//             return e * ((t = t / d - 1) * t * ((ps + 1) * t + ps) + 1) + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeInOut = (t, b, e, d) => {
-//             if ((t /= d / 2) < 1) {
-//                 return e / 2 * (t * t * (((ps *= (1.525)) + 1) * t - ps)) + b;
-//             } else {
-//                 return e / 2 * ((t -= 2) * t * (((ps *= (1.525)) + 1) * t + ps) + 2) + b;
-//             }
-//         };
-
-//         /** @type {EasingObject} */
-//         return Object.freeze({
-//             fn_easeIn,
-//             fn_easeOut,
-//             fn_easeInOut,
-//         });
-//     })(),
-
-//     bounce: (() => {
-//         /** @type {EasingFunction} */
-//         const fn_easeIn = (t, b, e, d) => {
-//             return e - fn_easeOut(d - t, 0, e, d) + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeOut = (t, b, e, d) => {
-//             if ((t /= d) < (1 / 2.75)) {
-//                 return e * (7.5625 * t * t) + b;
-//             } else if (t < (2 / 2.75)) {
-//                 return e * (7.5625 * (t -= (1.5 / 2.75)) * t + 0.75) + b;
-//             } else if (t < (2.5 / 2.75)) {
-//                 return e * (7.5625 * (t -= (2.25 / 2.75)) * t + 0.9375) + b;
-//             } else {
-//                 return e * (7.5625 * (t -= (2.625 / 2.75)) * t + 0.984375) + b;
-//             }
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeInOut = (t, b, e, d) => {
-//             if (t < d/2) {
-//                 return fn_easeIn(t * 2, 0, e, d) * 0.5 + b;
-//             } else {
-//                 return fn_easeOut(t * 2 - d, 0, e, d) * 0.5 + e * 0.5 + b;
-//             }
-//         };
-
-//         /** @type {EasingObject} */
-//         return Object.freeze({
-//             fn_easeIn,
-//             fn_easeOut,
-//             fn_easeInOut,
-//         });
-//     })(),
-
-//     circular: (() => {
-//         /** @type {EasingFunction} */
-//         const fn_easeIn = (t, b, e, d) => {
-// 		    return -e * (Math.sqrt(1 - (t /= d) * t) - 1) + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeOut = (t, b, e, d) => {
-// 		    return e * Math.sqrt(1 - (t = t/d - 1) * t) + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeInOut = (t, b, e, d) => {
-//             if ((t /= d / 2) < 1) {
-//                 return -e / 2 * (Math.sqrt(1 - t * t) - 1) + b;
-//             } else {
-//                 return e / 2 * (Math.sqrt(1 - (t -= 2) * t) + 1) + b;
-//             }
-//         };
-
-//         /** @type {EasingObject} */
-//         return Object.freeze({
-//             fn_easeIn,
-//             fn_easeOut,
-//             fn_easeInOut,
-//         });
-//     })(),
-
-//     elastic: (() => {
-//         let pa = 0.0;
-//         let pp = 0.0;
-
-//         /** @type {EasingFunction} */
-//         const fn_easeIn = (t, b, e, d) => {
-//             let a = pa;
-//             let p = pp;
-
-//             if (t == 0) return b;
-//             if ((t /= d) == 1) return b + e;
-
-//             if (!p) p = d * 0.3;
-
-//             let s = 0.0;
-//             if (!a || a < Math.abs(e)) {
-//                 a = e;
-//                 s = p / 4;
-//             } else {
-//                 s = p / (2 * Math.PI) * Math.asin(e / a);
-//             }
-
-//             return -(a * Math.pow(2, 10 * (t -= 1)) *
-//                 Math.sin((t * d - s) * (2 * Math.PI) / p)) + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeOut = (t, b, e, d) => {
-//             let a = pa;
-//             let p = pp;
-
-//             if (t == 0) return b;
-//             if ((t /= d) == 1) return b + e;
-
-//             if (!p) p = d * 0.3;
-
-//             let s = 0.0;
-//             if (!a || a < Math.abs(e)) {
-//                 a = e;
-//                 s = p / 4;
-//             } else {
-//                 s = p / (2 * Math.PI) * Math.asin(e / a);
-//             }
-
-//             return a * Math.pow(2, -10 * t) *
-//                 Math.sin((t * d - s) * (2 * Math.PI) / p) + e + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeInOut = (t, b, e, d) => {
-//             let a = pa;
-//             let p = pp;
-
-//             if (t == 0) return b;
-//             if ((t /= d / 2) == 2) return b + e;
-
-//             if (!p) p = d * (0.3 * 1.5);
-
-//             let s = 0.0;
-//             if (!a || a < Math.abs(e)) {
-//                 a = e;
-//                 s = p / 4;
-//             } else {
-//                 s = p / (2 * Math.PI) * Math.asin(e / a);
-//             }
-
-//             if (t < 1) {
-//                 return -0.5 * (a * Math.pow(2, 10 * (t -= 1)) *
-//                     Math.sin((t * d - s) * (2 * Math.PI) /p)) + b;
-//             } else {
-//                 return a * Math.pow(2, -10 * (t -= 1)) *
-//                     Math.sin((t * d - s) * (2 * Math.PI) / p ) * 0.5 + e + b;
-//             }
-//         };
-
-//         /** @type {EasingObject} */
-//         return Object.freeze({
-//             fn_easeIn,
-//             fn_easeOut,
-//             fn_easeInOut,
-//         });
-//     })(),
-
-//     exponential: (() => {
-//         let pa = 0.0;
-//         let pp = 0.0;
-
-//         /** @type {EasingFunction} */
-//         const fn_easeIn = (t, b, e, d) => {
-// 		    return t == 0 ? b : e * Math.pow(2, 10 * (t / d - 1)) + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeOut = (t, b, e, d) => {
-// 		    return t == d ? b + e : e * (-Math.pow(2, -10 * t / d) + 1) + b;
-//         };
-
-//         /** @type {EasingFunction} */
-//         const fn_easeInOut = (t, b, e, d) => {
-//             if (t == 0) return b;
-//             if (t == d) return b + e;
-
-//             if ((t /= d / 2) < 1) {
-//                 return e / 2 * Math.pow(2, 10 * (t - 1)) + b;
-//             } else {
-//                 return e / 2 * (-Math.pow(2, -10 * --t) + 2) + b;
-//             }
-//         };
-
-//         /** @type {EasingObject} */
-//         return Object.freeze({
-//             fn_easeIn,
-//             fn_easeOut,
-//             fn_easeInOut,
-//         });
-//     })(),
-
-// });
 //#endregion
 
 
 //#region [02) hfTween: (LastUpdated: 261124)]
 export class hfTween {
-    static CT_UPDATE = 'update';
-    static CT_END = 'end';
+    static CBT_UPDATE = hfEventTypes.UPDATE;
+    static CBT_END = hfEventTypes.END;
 
 
     #md = Object.seal({
@@ -570,10 +358,10 @@ export class hfTween {
 
         if (md.time < md.duration) {
             md.current = md.easing(++md.time, md.begin, md.end, md.duration);
-            md.cbf(hfTween.CT_UPDATE, md.current);
+            md.cbf(hfTween.CBT_UPDATE, md.current);
             if (md.time >= md.duration) {
                 this.#fn_clearFrame();
-                md.cbf(hfTween.CT_END, md.current);
+                md.cbf(hfTween.CBT_END, md.current);
             } else {
                 md.fid = requestAnimationFrame(md.fnfrc);
             }

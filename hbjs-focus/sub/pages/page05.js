@@ -27,7 +27,7 @@ const fn_print = (msg=null, ba=true) => {
  * @param {number} _
  */
 const fn_wc_cbf = (ct, _) => {
-    if (ct === hfWeich.CT_UPDATE) {
+    if (ct === hfWeich.CBT_UPDATE) {
         _cx = _wcx.now;
         _cy = _wcy.now;
 
@@ -40,7 +40,7 @@ const fn_wc_cbf = (ct, _) => {
 
             fn_print(`${ct}: (X=${ _cx }, Y=${ _cy });`);
         }
-    } else if (ct === hfWeich.CT_END) {
+    } else if (ct === hfWeich.CBT_END) {
         if (_ec === 0) {
             _ec = 1;
         } else {

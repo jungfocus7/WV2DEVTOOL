@@ -23,8 +23,8 @@ const fn_print = (msg=null, ba=true) => {
 };
 
 
-let _frpt = new hfFrameRepeater(5, (et, re, rc) => {
-    fn_print(`et:${et}, re:${re}, rc:${rc}`);
+let _frpt = new hfFrameRepeater(5, (cbt, re, rc) => {
+    fn_print(`cbt:${cbt}, re:${re}, rc:${rc}`);
 });
 // fn_print(`${_frpt.toString()}`);
 
@@ -42,11 +42,11 @@ const fn_keydown = (ke) => {
     if (kcd === 'Backquote') {
         _frpt.fn_reset();
     } else if (kcd === 'Digit1') {
-        _frpt.fn_run();
+        _frpt.fn_run(7);
     } else if (kcd === 'Digit2') {
         _frpt.fn_stop();
     } else if (kcd === 'Delete') {
-        _frpt.fn_stop();
+        _frpt.fn_reset();
         fn_print(null);
     }
 };
@@ -90,21 +90,21 @@ const fn_stop = () => {
  * @param {IPageData} pd
  */
 const fn_init = (pd) => {
-    // hfdc.fn_log('fn_init');
+    hfdc.fn_log('fn_init');
 
     _pageData = pd;
-    // hfdc.fn_log(_pageData.mbtn, _pageData.pge);
+    hfdc.fn_log(_pageData.mbtn, _pageData.pge);
 
     _pageData.pge.addEventListener('keydown', fn_keydown);
     _pec = _pageData.pge.querySelector('div.c_pec');
-    // hfdc.fn_log(_pec);
+    hfdc.fn_log(_pec);
     _pec.style.visibility = 'visible';
 
     _tam = _pec.querySelector('textarea.c_tam');
-    // hfdc.fn_log(_tam);
+    hfdc.fn_log(_tam);
 
     _footer = _pec.querySelector('div.c_footer');
-    // hfdc.fn_log(_footer);
+    hfdc.fn_log(_footer);
 
     _pec.querySelector('div.c_tip').textContent = `
 [##KeyDown]
@@ -112,7 +112,7 @@ const fn_init = (pd) => {
     `.trim();
 
     _btnArr = /** @type {HTMLDivElement[]} */ (Array.from(_footer.children));
-    // hfdc.fn_log(_btnArr);
+    hfdc.fn_log(_btnArr);
     for (let he of _btnArr) {
         he.addEventListener('click', fn_btn_clh);
     }

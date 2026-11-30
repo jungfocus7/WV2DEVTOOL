@@ -157,9 +157,9 @@ const fn_twr1_stop = () => {
  * @param {number} cv
  */
 const fn_twr1_cbf = (et, cv) => {
-    if (et === hfTween.CT_UPDATE) {
+    if (et === hfTween.CBT_UPDATE) {
         _pageCont.scrollTo(0, cv);
-    } else if (et === hfTween.CT_END) {
+    } else if (et === hfTween.CBT_END) {
         window.setTimeout(() => {
             _btwr = false;
         }, 100);

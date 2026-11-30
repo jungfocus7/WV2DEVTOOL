@@ -4,8 +4,8 @@ import { hfEventTypes } from "./hfEventTypes.mjs";
 //#region [Signature Definitions]
 /**
  * @callback hfWeich_callback
- * @param {string} cbt - EventType
- * @param {number} cv - CurrentValue
+ * @param {string} cbt - callback type
+ * @param {number} cv - current value
  * @returns {void}
  */
 //#endregion
@@ -16,8 +16,8 @@ import { hfEventTypes } from "./hfEventTypes.mjs";
  * https://github.com/jungfocus7/jhb0b_as3_libs/blob/master/hbx/src/hbx/balence/CSmoothControl.as
  */
 export class hfWeich {
-    static CT_UPDATE = hfEventTypes.UPDATE;
-    static CT_END = hfEventTypes.END;
+    static CBT_UPDATE = hfEventTypes.UPDATE;
+    static CBT_END = hfEventTypes.END;
 
     #md = Object.seal({
         end: 0.0,
@@ -85,16 +85,16 @@ export class hfWeich {
         let dst = md.end - md.now;
         if (Math.abs(dst) < md.dst) {
             md.now = md.end;
-            md.cbf(hfWeich.CT_UPDATE, md.now);
-            md.cbf(hfWeich.CT_END, md.now);
+            md.cbf(hfWeich.CBT_UPDATE, md.now);
+            md.cbf(hfWeich.CBT_END, md.now);
 
             this.#fn_clearFrame();
         } else {
             md.now = md.now + (dst * md.speed);
-            md.cbf(hfWeich.CT_UPDATE, md.now);
-        }
+            md.cbf(hfWeich.CBT_UPDATE, md.now);
 
-        md.fid = globalThis.requestAnimationFrame(md.fnfrc);
+            md.fid = globalThis.requestAnimationFrame(md.fnfrc);
+        }
     }
 
     fn_stop() {
