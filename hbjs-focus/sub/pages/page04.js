@@ -1,33 +1,26 @@
-import { dcs } from "../../hbjs/hfCommon.js";
+import { hfdc } from "../../hfjs/core/hfdc.mjs";
 import {
-    hfEasingKind,
-    hfEaseBack,
-    hfEaseBounce,
-    hfEaseCircular,
-    hfEaseElastic,
-    hfEaseExponential,
+    hfEasing_elastic,
     hfTween,
-} from "../../hbjs/hfTween.js";
+} from "../../hfjs/mods/hfTween.mjs";
 
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /**
- * @param {string | null} msg
+ * @param {string} msg
  * @param {boolean} ba
  * @returns
  */
 const fn_print = (msg=null, ba=true) => {
-    if (_tam == null) {
-        _tam = _pageData.pge.querySelector('div.c_pec>textarea.c_tam');
-    }
     if (msg == null) {
         _tam.value = '';
         return;
     }
-    // console.log(_tam.textContent);
-    // console.log(_tam.innerHTML);
-    // console.log(_tam.value); //textarea는 value권장(아주)
-    let txv = (ba) ? _tam.value + msg + '\n' : msg;
+
+    // hfdc.fn_log(_tam.`textContent);
+    // hfdc.fn_log(_tam.innerHTML);
+    // hfdc.fn_log(_tam.value); //textarea는 value권장(아주)
+    let txv = (ba) ? (_tam.value + msg + '\n') : msg;
     _tam.value = txv;
     _tam.scrollTop = _tam.scrollHeight;
 };
@@ -37,13 +30,13 @@ const fn_print = (msg=null, ba=true) => {
  * @param {number} cv CurrentValue
  */
 const fn_twa_cbf = (et, cv) => {
-    if (et === hfTween.ET_UPDATE) {
+    if (et === hfTween.CT_UPDATE) {
         _cx = _bx + (_xv * cv);
         _cy = _by + (_yv * cv);
-        _ce.setAttribute('cx', _cx);
-        _ce.setAttribute('cy', _cy);
+        _ce.setAttribute('cx', ''+_cx);
+        _ce.setAttribute('cy', ''+_cy);
         fn_print(`${et}: (X=${_cx}, Y=${_cy});`);
-    } else if (et === hfTween.ET_END) {
+    } else if (et === hfTween.CT_END) {
         fn_print(`${et}: (X=${_cx}, Y=${_cy});`);
     }
 };
@@ -57,7 +50,7 @@ const fn_svgCont_clh = (pe) => {
     _bx = _cx, _by = _cy;
     _ex = pe.offsetX, _ey = pe.offsetY;
     _xv = _ex - _cx, _yv = _ey - _cy;
-    _twa.fromTo(0, 1);
+    _twa.fn_fromTo(0, 1);
 };
 
 /** @type {SVGSVGElement} */
@@ -82,29 +75,28 @@ let _twa = null;
 
 const fn_initWork = () => {
     _svgCont = _pec.querySelector('svg.c_svg');
-    // console.log(_svgCont);
+    hfdc.fn_log(_svgCont);
     _svgCont.addEventListener('click', fn_svgCont_clh);
 
-    _ce = _svgCont.lastElementChild;
-    // console.log(_ce);
+    _ce = /** @type {SVGCircleElement} */ (_svgCont.lastElementChild);
+    hfdc.fn_log(_ce);
 
     _tam = _pec.querySelector('textarea.c_tam');
-    // dcs.log(_tam);
+    hfdc.fn_log(_tam);
 
     try {
         _pec.querySelector('div.c_tip').textContent = `
 [Empty]
         `.trim();
     } catch (err) {
-        // dcs.log(err);
+        hfdc.fn_log(err);
     }
 
     _cx = Number.parseInt(_ce.getAttribute('cx'), 10); // current x
     _cy = Number.parseInt(_ce.getAttribute('cy'), 10); // current y
-    // console.log(_cx, _cy);
+    hfdc.fn_log(_cx, _cy);
 
-    _twa = new hfTween(_cy, 36,
-        new hfEaseElastic(hfEasingKind.easeOut), fn_twa_cbf);
+    _twa = new hfTween(_cy, 36, hfEasing_elastic.fn_easeOut, fn_twa_cbf);
 };
 
 
@@ -115,14 +107,14 @@ const fn_initWork = () => {
  * @param {KeyboardEvent} ke
  */
 const fn_keydown = (ke) => {
-    // dcs.log('fn_keydown');
+    hfdc.fn_log('fn_keydown');
 
     ke.preventDefault();
 
     const kcd = ke.code;
     if (kcd === 'Delete') {
         fn_print(null);
-        _twa.stop();
+        _twa.fn_stop();
         return;
     }
 };
@@ -131,17 +123,17 @@ const fn_keydown = (ke) => {
  * @param {PointerEvent} pe
  */
 const fn_btn_clh = (pe) => {
-    // dcs.log('fn_btn_clh');
+    hfdc.fn_log('fn_btn_clh');
 
     /** @type {HTMLDivElement} */
-    let te = pe.currentTarget;
-    let nm = te.textContent.trim();
+    let he = /** @type {HTMLDivElement} */ (pe.currentTarget);
+    let nm = he.textContent.trim();
     // dcs.log(nm);
 
     switch (nm) {
         case 'Clear': {
             fn_print(null);
-            _twa.stop();
+            _twa.fn_stop();
             break;
         }
     }
@@ -149,30 +141,38 @@ const fn_btn_clh = (pe) => {
 
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/**
+ * ??
+ */
 const fn_clear = () => {
-    // dcs.log('fn_clear');
+    hfdc.fn_log('fn_clear');
 };
 
+/**
+ * ??
+ */
 const fn_stop = () => {
-    // dcs.log('fn_stop');
+    hfdc.fn_log('fn_stop');
 };
 
+/**
+ * @param {IPageData} pd
+ */
 const fn_init = (pd) => {
-    // dcs.log('fn_init');
+    hfdc.fn_log('fn_init');
 
     _pageData = pd;
-    // dcs.log(_pageData.mbtn, _pageData.pge);
+    hfdc.fn_log(_pageData.mbtn, _pageData.pge);
 
     _pageData.pge.addEventListener('keydown', fn_keydown);
     _pec = _pageData.pge.querySelector('div.c_pec');
-    // dcs.log(_pec);
+    hfdc.fn_log(_pec);
     _pec.style.visibility = 'visible';
 
     _footer = _pec.querySelector('div.c_footer');
-    // dcs.log(_footer);
+    hfdc.fn_log(_footer);
 
-    /** @type {HTMLDivElement[]} */
-    let hea = Array.from(_footer.children);
+    let hea = /** @type {HTMLDivElement[]} */ (Array.from(_footer.children));
     for (let he of hea) {
         he.addEventListener('click', fn_btn_clh);
     }

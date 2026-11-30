@@ -1,3 +1,6 @@
+import { hfEventTypes } from "./hfEventTypes.mjs";
+
+
 //#region [Signature Definitions]
 /**
  * @callback hfWeich_callback
@@ -9,18 +12,19 @@
 
 
 /**
- * [hfWeich: (LastUpdated: 251114)]
+ * [hfWeich: (LastUpdated: 261124)]
  * https://github.com/jungfocus7/jhb0b_as3_libs/blob/master/hbx/src/hbx/balence/CSmoothControl.as
  */
 export class hfWeich {
-    static CT_UPDATE = 'update';
-    static CT_END = 'end';
+    static CT_UPDATE = hfEventTypes.UPDATE;
+    static CT_END = hfEventTypes.END;
 
     #md = Object.seal({
         end: 0.0,
         now: 0.0,
         speed: 0.0,
         dst: 1.0,
+
         fid: -1,
         /** @type {FrameRequestCallback} */ fnfrc: null,
         /** @type {hfWeich_callback} */ cbf: null,

@@ -4,13 +4,32 @@ import { hfNumberRanger } from "../../hfjs/mods/hfNumberRanger.mjs";
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /**
+ * @param {string} msg
+ * @param {boolean} ba
+ * @returns
+ */
+const fn_print = (msg=null, ba=true) => {
+    if (msg == null) {
+        _tam.value = '';
+        return;
+    }
+
+    // hfdc.fn_log(_tam.`textContent);
+    // hfdc.fn_log(_tam.innerHTML);
+    // hfdc.fn_log(_tam.value); //textarea는 value권장(아주)
+    let txv = (ba) ? (_tam.value + msg + '\n') : msg;
+    _tam.value = txv;
+    _tam.scrollTop = _tam.scrollHeight;
+};
+
+/**
  * ??
  * @param {string} t1
  */
 const fn_beforePrint = (t1) => {
     let msg = `
 _nbrg = new hfNumberRanger(13, 10);
-_nbrg.add(${t1});
+_nbrg.fn_add(${t1});
 _nbrg.min: ${_nbrg.min};
 _nbrg.len: ${_nbrg.len};
 _nbrg.max: ${_nbrg.max};
@@ -24,31 +43,10 @@ let _nbrg = new hfNumberRanger(13, 10);
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /**
- * @param {string | null} msg
- * @param {boolean} ba
- * @returns
- */
-const fn_print = (msg=null, ba=true) => {
-    if (_tam == null) {
-        _tam = _pageData.pge.querySelector('div.c_pec>textarea.c_tam');
-    }
-    if (msg == null) {
-        _tam.value = '';
-        return;
-    }
-    // console.log(_tam.textContent);
-    // console.log(_tam.innerHTML);
-    // console.log(_tam.value); //textarea는 value권장(아주)
-    let txv = (ba) ? _tam.value + msg + '\n' : msg;
-    _tam.value = txv;
-    _tam.scrollTop = _tam.scrollHeight;
-};
-
-/**
  * @param {KeyboardEvent} ke
  */
 const fn_keydown = (ke) => {
-    // dcs.log('fn_keydown');
+    hfdc.fn_log('fn_keydown');
 
     ke.preventDefault();
 
@@ -74,7 +72,7 @@ const fn_btn_clh = (pe) => {
     /** @type {HTMLDivElement} */
     let he = /** @type {HTMLDivElement} */ (pe.currentTarget);
     let nm = he.textContent.trim();
-    // dcs.log(nm);
+    hfdc.fn_log(nm);
 
     switch (nm) {
         case 'Clear': {

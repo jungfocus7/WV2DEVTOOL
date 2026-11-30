@@ -1,53 +1,54 @@
-import { dcs } from "../../hbjs/hfCommon.js";
-import { hfWeich } from "../../hbjs/hfWeich.js";
+import { hfdc } from "../../hfjs/core/hfdc.mjs";
+import { hfWeich } from "../../hfjs/mods/hfWeich.mjs";
 
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /**
- * @param {string | null} msg
+ * @param {string} msg
  * @param {boolean} ba
  * @returns
  */
 const fn_print = (msg=null, ba=true) => {
-    if (_tam == null) {
-        _tam = _pageData.pge.querySelector('div.c_pec>textarea.c_tam');
-    }
     if (msg == null) {
         _tam.value = '';
         return;
     }
-    // console.log(_tam.textContent);
-    // console.log(_tam.innerHTML);
-    // console.log(_tam.value); //textarea는 value권장(아주)
-    let txv = (ba) ? _tam.value + msg + '\n' : msg;
+
+    // hfdc.fn_log(_tam.`textContent);
+    // hfdc.fn_log(_tam.innerHTML);
+    // hfdc.fn_log(_tam.value); //textarea는 value권장(아주)
+    let txv = (ba) ? (_tam.value + msg + '\n') : msg;
     _tam.value = txv;
     _tam.scrollTop = _tam.scrollHeight;
 };
 
 /**
- * @param {string} et EventType
- * @param {number} _ CurrentValue
+ * @param {string} ct
+ * @param {number} _
  */
-const fn_wc_cbf = (et, _) => {
-    if (et === hfWeich.ET_UPDATE) {
+const fn_wc_cbf = (ct, _) => {
+    if (ct === hfWeich.CT_UPDATE) {
         _cx = _wcx.now;
         _cy = _wcy.now;
+
         if (_uc === 0) {
             _uc = 1;
         } else {
             _uc = 0;
-            _sce.setAttribute('cx', _cx);
-            _sce.setAttribute('cy', _cy);
-            fn_print(`${et}: (X=${ _cx }, Y=${ _cy });`);
+            _sce.setAttribute('cx', ''+_cx);
+            _sce.setAttribute('cy', ''+_cy);
+
+            fn_print(`${ct}: (X=${ _cx }, Y=${ _cy });`);
         }
-    } else if (et === hfWeich.ET_END) {
+    } else if (ct === hfWeich.CT_END) {
         if (_ec === 0) {
             _ec = 1;
         } else {
             _ec = 0;
             _cx = _wcx.end;
             _cy = _wcy.end;
-            fn_print(`${et}: (X=${ _cx }, Y=${ _cy });`);
+
+            fn_print(`${ct}: (X=${ _cx }, Y=${ _cy });`);
         }
     }
 };
@@ -57,14 +58,16 @@ const fn_wc_cbf = (et, _) => {
  */
 const fn_svgCont_clh = (pe) => {
     fn_print();
+
     let mx = pe.offsetX;
     let my = pe.offsetY;
     fn_print(`begin: (X=${_cx}, Y=${_cy});`);
     fn_print(`end: (X=${mx}, Y=${my});`);
+
     _uc = 0;
     _ec = 0;
-    _wcx.to(mx);
-    _wcy.to(my);
+    _wcx.fn_to(mx);
+    _wcy.fn_to(my);
 };
 
 /** @type {SVGSVGElement} */
@@ -90,26 +93,26 @@ let _wcy = null;
 
 const fn_initWork = () => {
     _svgCont = _pec.querySelector('svg.c_svg');
-    // console.log(_svgCont);
+    hfdc.fn_log(_svgCont);
     _svgCont.addEventListener('click', fn_svgCont_clh);
 
-    _sce = _svgCont.lastElementChild;
-    // console.log(_sce);
+    _sce = /** @type {SVGCircleElement} */ (_svgCont.lastElementChild);
+    hfdc.fn_log(_sce);
 
     _tam = _pec.querySelector('textarea.c_tam');
-    // dcs.log(_tam);
+    hfdc.fn_log(_tam);
 
     try {
         _pec.querySelector('div.c_tip').textContent = `
 [Empty]
         `.trim();
     } catch (err) {
-        // dcs.log(err);
+        hfdc.fn_log(err);
     }
 
     _cx = Number.parseInt(_sce.getAttribute('cx'), 10); // current x
     _cy = Number.parseInt(_sce.getAttribute('cy'), 10); // current y
-    // console.log(_cx, _cy);
+    hfdc.fn_log(_cx, _cy);
 
     _wcx = new hfWeich(_cx, 0.2, 1.0, fn_wc_cbf);
     _wcy = new hfWeich(_cy, 0.2, 1.0, fn_wc_cbf);
@@ -123,15 +126,15 @@ const fn_initWork = () => {
  * @param {KeyboardEvent} ke
  */
 const fn_keydown = (ke) => {
-    // dcs.log('fn_keydown');
+    hfdc.fn_log('fn_keydown');
 
     ke.preventDefault();
 
     const kcd = ke.code;
     if (kcd === 'Delete') {
         fn_print(null);
-        _wcx.stop();
-        _wcy.stop();
+        _wcx.fn_stop();
+        _wcy.fn_stop();
         return;
     }
 };
@@ -140,18 +143,17 @@ const fn_keydown = (ke) => {
  * @param {PointerEvent} pe
  */
 const fn_btn_clh = (pe) => {
-    // dcs.log('fn_btn_clh');
+    hfdc.fn_log('fn_btn_clh');
 
-    /** @type {HTMLDivElement} */
-    let te = pe.currentTarget;
-    let nm = te.textContent.trim();
-    // dcs.log(nm);
+    let he = /** @type {HTMLDivElement} */ (pe.currentTarget);
+    let nm = he.textContent.trim();
+    hfdc.fn_log(nm);
 
     switch (nm) {
         case 'Clear': {
             fn_print(null);
-            _wcx.stop();
-            _wcy.stop();
+            _wcx.fn_stop();
+            _wcy.fn_stop();
             break;
         }
     }
@@ -159,30 +161,38 @@ const fn_btn_clh = (pe) => {
 
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/**
+ * ??
+ */
 const fn_clear = () => {
-    // dcs.log('fn_clear');
+    hfdc.fn_log('fn_clear');
 };
 
+/**
+ * ??
+ */
 const fn_stop = () => {
-    // dcs.log('fn_stop');
+    hfdc.fn_log('fn_stop');
 };
 
+/**
+ * @param {IPageData} pd
+ */
 const fn_init = (pd) => {
-    // dcs.log('fn_init');
+    hfdc.fn_log('fn_init');
 
     _pageData = pd;
-    // dcs.log(_pageData.mbtn, _pageData.pge);
+    hfdc.fn_log(_pageData.mbtn, _pageData.pge);
 
     _pageData.pge.addEventListener('keydown', fn_keydown);
     _pec = _pageData.pge.querySelector('div.c_pec');
-    // dcs.log(_pec);
+    hfdc.fn_log(_pec);
     _pec.style.visibility = 'visible';
 
     _footer = _pec.querySelector('div.c_footer');
-    // dcs.log(_footer);
+    hfdc.fn_log(_footer);
 
-    /** @type {HTMLDivElement[]} */
-    let hea = Array.from(_footer.children);
+    let hea = /** @type {HTMLDivElement[]} */ (Array.from(_footer.children));
     for (let he of hea) {
         he.addEventListener('click', fn_btn_clh);
     }

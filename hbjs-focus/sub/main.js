@@ -1,8 +1,6 @@
-// import { dcs, hfEventTypes } from "../hbjs/hfCommon.js";
-// import { hfEasingKind, hfEaseExponential, hfTween } from "../hbjs/hfTween.js";
 import { hfdc } from "../hfjs/core/hfdc.mjs";
 import { hfEventTypes } from "../hfjs/mods/hfEventTypes.mjs";
-import { hfEasingFunctions, hfTween } from "../hfjs/mods/hfTween.mjs";
+import { hfEasing_circular, hfTween } from "../hfjs/mods/hfTween.mjs";
 
 
 /** @type {HTMLDivElement} */
@@ -79,7 +77,7 @@ const _pgdmpMap = (() => {
     for (let te of tea) {
         let dsm = te.dataset;
         if ('tp' in dsm) {
-            // hfdc.fn_log('>>>>>', dsm.tp);
+            hfdc.fn_log('>>>>>', dsm.tp);
             map.set(dsm.tp, te.outerHTML);
         }
     }
@@ -101,7 +99,7 @@ const fn_getMatchingPageType = (ttp) => {
 };
 
 /**
- *
+ * ??
  */
 const fn_getPageIndex = () => {
     let kvsa = document.cookie.split(';');
@@ -114,7 +112,7 @@ const fn_getPageIndex = () => {
 };
 
 /**
- *
+ * ??
  */
 const fn_savePageIndex = () => {
     if (_cpd) {
@@ -147,7 +145,7 @@ let _cpd = null;
 let _btwr = false;
 
 /**
- *
+ * ??
  */
 const fn_twr1_stop = () => {
     _btwr = false;
@@ -169,7 +167,7 @@ const fn_twr1_cbf = (et, cv) => {
 };
 
 const _twr1 = new hfTween(0, 32,
-    hfEasingFunctions.circular.fn_easeInOut, fn_twr1_cbf);
+    hfEasing_circular.fn_easeInOut, fn_twr1_cbf);
 
 /**
  *

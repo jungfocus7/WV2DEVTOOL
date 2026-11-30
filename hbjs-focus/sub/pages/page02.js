@@ -4,7 +4,7 @@ import { hfCountTask } from "../../hfjs/mods/hfCountTask.mjs";
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /**
- * @param {string | null} msg
+ * @param {string} msg
  * @param {boolean} ba
  * @returns
  */
@@ -13,10 +13,11 @@ const fn_print = (msg=null, ba=true) => {
         _tam.value = '';
         return;
     }
-    // console.log(_tam.textContent);
-    // console.log(_tam.innerHTML);
-    // console.log(_tam.value); //textarea는 value권장(아주)
-    let txv = (ba) ? _tam.value + msg + '\n' : msg;
+
+    // hfdc.fn_log(_tam.`textContent);
+    // hfdc.fn_log(_tam.innerHTML);
+    // hfdc.fn_log(_tam.value); //textarea는 value권장(아주)
+    let txv = (ba) ? (_tam.value + msg + '\n') : msg;
     _tam.value = txv;
     _tam.scrollTop = _tam.scrollHeight;
 };
@@ -50,10 +51,10 @@ const fn_keydown = (ke) => {
     const kcd = ke.code;
     if (kcd === 'ArrowLeft') {
         _cnt.fn_prev();
-        fn_beforePrint('prev');
+        fn_beforePrint('fn_prev');
     } else if (kcd === 'ArrowRight') {
         _cnt.fn_next();
-        fn_beforePrint('next');
+        fn_beforePrint('fn_next');
     } else if (kcd === 'Delete') {
         fn_print();
         return;
@@ -115,7 +116,7 @@ const fn_init = (pd) => {
         te.addEventListener('click', fn_btn_clh);
     }
 
-    fn_beforePrint('prev');
+    fn_beforePrint('fn_prev');
 };
 
 /** @type {IPageData} */
