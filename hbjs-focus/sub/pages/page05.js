@@ -94,7 +94,20 @@ let _wcy = null;
 const fn_initWork = () => {
     _svgCont = _pec.querySelector('svg.c_svg');
     hfdc.fn_log(_svgCont);
-    _svgCont.addEventListener('click', fn_svgCont_clh);
+    // _svgCont.addEventListener('click', fn_svgCont_clh);
+    _svgCont.addEventListener('mousedown', (me) => {
+        fn_print();
+
+        let mx = me.offsetX;
+        let my = me.offsetY;
+        fn_print(`begin: (X=${_cx}, Y=${_cy});`);
+        fn_print(`end: (X=${mx}, Y=${my});`);
+
+        _uc = 0;
+        _ec = 0;
+        _wcx.fn_to(mx);
+        _wcy.fn_to(my);
+    });
 
     _sce = /** @type {SVGCircleElement} */ (_svgCont.lastElementChild);
     hfdc.fn_log(_sce);
@@ -114,8 +127,8 @@ const fn_initWork = () => {
     _cy = Number.parseInt(_sce.getAttribute('cy'), 10); // current y
     hfdc.fn_log(_cx, _cy);
 
-    _wcx = new hfWeich(_cx, 0.2, 1.0, fn_wc_cbf);
-    _wcy = new hfWeich(_cy, 0.2, 1.0, fn_wc_cbf);
+    _wcx = new hfWeich(_cx, 0.02, 1.0, fn_wc_cbf);
+    _wcy = new hfWeich(_cy, 0.02, 1.0, fn_wc_cbf);
 };
 
 
@@ -135,6 +148,7 @@ const fn_keydown = (ke) => {
         fn_print(null);
         _wcx.fn_stop();
         _wcy.fn_stop();
+
         return;
     }
 };
@@ -154,6 +168,7 @@ const fn_btn_clh = (pe) => {
             fn_print(null);
             _wcx.fn_stop();
             _wcy.fn_stop();
+
             break;
         }
     }

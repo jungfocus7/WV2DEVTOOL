@@ -208,14 +208,18 @@ const _tester_hfarr = (() => {
 {{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ hfarr.fn_isEmpty
   hfarr.fn_isEmpty([0, 1, 2, 3]): ${fn_isEmpty([0, 1, 2, 3])}
   hfarr.fn_isEmpty(Array.from('abcdefg')): ${fn_isEmpty(Array.from('abcdefg'))}
-  hfarr.fn_isEmpty('jhb'): ${fn_isEmpty('jhb')}
+  hfarr.fn_isEmpty([]): ${fn_isEmpty([])}
+  hfarr.fn_isEmpty(null): ${fn_isEmpty(null)}
+  hfarr.fn_isEmpty('pook61'): ${fn_isEmpty('pook61')}
   hfarr.fn_isEmpty(337): ${fn_isEmpty(337)}
 }}
 
 {{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ hfarr.fn_notEmpty
   hfarr.fn_notEmpty([0, 1, 2, 3]): ${fn_notEmpty([0, 1, 2, 3])}
   hfarr.fn_notEmpty(Array.from('abcdefg')): ${fn_notEmpty(Array.from('abcdefg'))}
-  hfarr.fn_notEmpty('jhb'): ${fn_notEmpty('jhb')}
+  hfarr.fn_notEmpty([]): ${fn_notEmpty([])}
+  hfarr.fn_notEmpty(null): ${fn_notEmpty(null)}
+  hfarr.fn_notEmpty('pook61'): ${fn_notEmpty('pook61')}
   hfarr.fn_notEmpty(337): ${fn_notEmpty(337)}
 }}
 
