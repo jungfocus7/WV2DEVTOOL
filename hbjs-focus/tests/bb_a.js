@@ -1,6 +1,6 @@
 {
     /** 은행금리 (current interest rate) */
-    const _cir = 4.0 / 100;
+    const _cir = 3.6 / 100;
     /** 이자세금 */
     const _tax = 15.4 / 100;
 
@@ -168,6 +168,9 @@
     // console.log(`${pc5_1.toLocaleString()}원`);
     // let pc3 = pc1 - pc2;
     // console.log(`${pc3.toLocaleString()}원`);
+
+    // let xc1 = 180_000_000;
+    // let xc2 = fn_calcInterest(xc1);
 
     console.log('>>>');
 };
