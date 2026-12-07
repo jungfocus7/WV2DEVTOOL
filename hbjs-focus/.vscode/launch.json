@@ -6,6 +6,7 @@
     "configurations": [
         {
             "type": "node",
+            "console": "internalConsole",
             "request": "launch",
             "name": "jsrun",
             "skipFiles": [

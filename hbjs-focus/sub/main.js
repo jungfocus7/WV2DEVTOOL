@@ -68,17 +68,17 @@ const _pageDataArr = (() => {
 
 /** @type {Map<string, string>} */
 const _pgdmpMap = (() => {
-    /** @type {HTMLElement[]} */
-    let tea = Array.from(_pageCont.querySelectorAll('div.c_pageCont>div.c_page'));
+    /** @type {NodeListOf<HTMLElement>} */
+    let hea = _pageCont.querySelectorAll('div.c_pageCont>div.c_page');
 
     /** @type {Map<string, string>} */
     let map = new Map();
 
-    for (let te of tea) {
-        let dsm = te.dataset;
+    for (let he of hea) {
+        let dsm = he.dataset;
         if ('tp' in dsm) {
             hfdc.fn_log('>>>>>', dsm.tp);
-            map.set(dsm.tp, te.outerHTML);
+            map.set(dsm.tp, he.outerHTML);
         }
     }
 

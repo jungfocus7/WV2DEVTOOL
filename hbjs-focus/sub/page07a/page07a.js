@@ -1,5 +1,6 @@
-import { hfEventTypes, hfStyleHelper } from "../../hbjs/hfCommon.js";
-import { hfScrollTargetArea, hfScrollType, hfScrollWave } from "../../hbjs/hfScrollWave.js";
+import { hfcss } from "../../hfjs/core/hfcss.mjs";
+import { hfEventTypes } from "../../hfjs/mods/hfEventTypes.mjs";
+import { hfScrollTargetArea, hfScrollType, hfScrollWave } from "../../hfjs/mods/hfScrollWave.mjs";
 
 
 
@@ -58,10 +59,10 @@ import { hfScrollTargetArea, hfScrollType, hfScrollWave } from "../../hbjs/hfScr
     // console.log('vscr: ', vscr);
 
 
-    let rctViewport = hfStyleHelper.getRect(_heViewport);
+    let rctViewport = hfcss.fn_getRect(_heViewport);
     // console.log('rctViewport:', rctViewport);
 
-    let rctBody = hfStyleHelper.getRect(_heBody);
+    let rctBody = hfcss.fn_getRect(_heBody);
     // console.log('rctBody:', rctBody);
 
     let scrTargetArea = new hfScrollTargetArea(rctViewport, rctBody);
@@ -391,8 +392,8 @@ VSPR: ${(100 * scrTargetArea.vspr).toFixed(1)}%,
      * @param {Event} _
      */
     const fn_resize = (_) => {
-        let vpw = hfStyleHelper.getWidth(_heViewport);
-        let vph = hfStyleHelper.getHeight(_heViewport);
+        let vpw = hfcss.fn_getWidth(_heViewport);
+        let vph = hfcss.fn_getHeight(_heViewport);
         scrTargetArea.viewportWidth = vpw;
         scrTargetArea.viewportHeight = vph;
 

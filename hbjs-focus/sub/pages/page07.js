@@ -1,40 +1,38 @@
-// import { dcs } from "../../hbjs/hfCommon.js";
-import { hfScrollLogicType, hfScrollLogic } from "../../hbjs/hfScrollLogic.js";
-
+import { hfdc } from "../../hfjs/core/hfdc.mjs";
+import { hfScrollLogic_types, hfScrollLogic } from "../../hfjs/mods/hfScrollLogic.mjs";
 
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /**
- * @param {string | null} msg
+ * @param {string} msg
  * @param {boolean} ba
  * @returns
  */
 const fn_print = (msg=null, ba=true) => {
-    if (_tam == null) {
-        _tam = _pageData.pge.querySelector('div.c_pec>textarea.c_tam');
-    }
     if (msg == null) {
         _tam.value = '';
         return;
     }
-    // console.log(_tam.textContent);
-    // console.log(_tam.innerHTML);
-    // console.log(_tam.value); //textarea는 value권장(아주)
-    let txv = (ba) ? _tam.value + msg + '\n' : msg;
+
+    // hfdc.fn_log(_tam.`textContent);
+    // hfdc.fn_log(_tam.innerHTML);
+    // hfdc.fn_log(_tam.value); //textarea는 value권장(아주)
+    let txv = (ba) ? (_tam.value + msg + '\n') : msg;
     _tam.value = txv;
     _tam.scrollTop = _tam.scrollHeight;
 };
 
 
 /**
- * @param {string} cbt - CallbackType
- * @param {number} sr - ScrollSizeRatio
- * @param {number} pr - ScrollPositionRatio
+ * @param {string} cbt - callback type
+ * @param {number} sr - scroll size ratio
+ * @param {number} pr - scroll position ratio
  * @returns {void}
  */
 const fn_scrlg_cbf = (cbt, sr, pr) => {
     fn_print(`cbt:${cbt}, sr:${sr}, pr:${pr}`);
 };
+
 /** @type {hfScrollLogic} */
 let _scrlgV = null;
 
@@ -46,11 +44,11 @@ let _scrlgH = null;
  * @param {PointerEvent} pe
  */
 const fn_btn_clh = (pe) => {
-    // dcs.log('fn_btn_clh');
+    hfdc.fn_log('fn_btn_clh');
 
     let te = /** @type {HTMLDivElement} */(pe.currentTarget);
     let nm = te.textContent.trim();
-    // dcs.log(nm);
+    hfdc.fn_log(nm);
 
     switch (nm) {
         case 'Clear': {
@@ -59,8 +57,6 @@ const fn_btn_clh = (pe) => {
         }
 
         case 'Open ScrollWave': {
-            // alert('1004');
-
             const fn_openPopup = () => {
                 let tw = 700; // 팝업 너비
                 let th = 500; // 팝업 높이
@@ -68,6 +64,7 @@ const fn_btn_clh = (pe) => {
                 // let tt = (window.screen.height / 2) - (th / 2);
                 let tl = 100;
                 let tt = 40;
+
                 window.open('/sub/page07a/page07a.html', 'popup',
                     `width=${tw}, height=${th}, top=${tt}, left=${tl},
                      toolbar=no, menubar=no, scrollbars=yes, resizable=no,
@@ -81,38 +78,45 @@ const fn_btn_clh = (pe) => {
 
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/**
+ * ??
+ */
 const fn_clear = () => {
-    // dcs.log('fn_clear');
+    hfdc.fn_log('fn_clear');
 };
 
+/**
+ * ??
+ */
 const fn_stop = () => {
-    // dcs.log('fn_stop');
+    hfdc.fn_log('fn_stop');
 };
 
 /**
  * @param {IPageData} pd
  */
 const fn_init = (pd) => {
-    // dcs.log('fn_init');
+    hfdc.fn_log('fn_init');
 
     _pageData = pd;
-    // dcs.log(_pageData.mbtn, _pageData.pge);
+    hfdc.fn_log(_pageData.mbtn, _pageData.pge);
 
     // _pageData.pge.addEventListener('keydown', fn_keydown);
     _pec = _pageData.pge.querySelector('div.c_pec');
-    // dcs.log(_pec);
+    hfdc.fn_log(_pec);
     _pec.style.visibility = 'visible';
 
     _tam = _pec.querySelector('textarea.c_tam');
-    // dcs.log(_tam);
+    hfdc.fn_log(_tam);
 
     _footer = _pec.querySelector('div.c_footer');
-    // dcs.log(_footer);
+    hfdc.fn_log(_footer);
 
     _btnArr = /** @type {HTMLDivElement[]} */(Array.from(_footer.children));
-    // dcs.log(_btnArr);
-    for (let te of _btnArr) {
-        te.addEventListener('click', fn_btn_clh);
+    hfdc.fn_log(_btnArr);
+
+    for (let btn of _btnArr) {
+        btn.addEventListener('click', fn_btn_clh);
     }
 
 
@@ -127,7 +131,7 @@ const fn_init = (pd) => {
     };
 
     _scrlgV = new hfScrollLogic({
-        logicType: hfScrollLogicType.VERTICAL,
+        logicType: hfScrollLogic_types.VERTICAL,
         heTarget: scrc.querySelector('#vscr'),
         targetStyle: null,
         thumbHtml: null,
@@ -136,7 +140,7 @@ const fn_init = (pd) => {
     _scrlgV.fn_setScrollSizeRatio(fn_rdsr());
 
     _scrlgH = new hfScrollLogic({
-        logicType: hfScrollLogicType.HORIZONTAL,
+        logicType: hfScrollLogic_types.HORIZONTAL,
         heTarget: scrc.querySelector('#hscr'),
         targetStyle: null,
         thumbHtml: null,
